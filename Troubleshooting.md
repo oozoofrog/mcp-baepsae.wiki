@@ -1,91 +1,91 @@
 # Troubleshooting
 
-## 자주 발생하는 문제
+## Common Issues
 
-### `Invalid environment variable format` (Claude 설정 시)
+### `Invalid environment variable format` (Claude setup)
 
-**원인:** 환경 변수 형식이 올바르지 않음
+**Cause:** Incorrect environment variable format.
 
-**해결:**
+**Solution:**
 ```bash
-# 최신 install.sh 사용
+# Use the latest install.sh
 bash scripts/install.sh --tool claude-code
 
-# 또는 올바른 형식으로 직접 지정
+# Or specify the correct format manually
 claude mcp add --env="BAEPSAE_NATIVE_PATH=/path/to/binary" baepsae -- node /path/to/dist/index.js
 ```
 
-### `Missing native binary` 에러
+### `Missing native binary` error
 
-**원인:** Swift 네이티브 바이너리가 빌드되지 않음
+**Cause:** The Swift native binary has not been built.
 
-**해결:**
+**Solution:**
 ```bash
 npm run build
-# 확인
+# Verify
 ls native/.build/release/baepsae-native
 ```
 
-### OpenCode에서 `baepsae`가 표시되지 않음
+### OpenCode doesn't show `baepsae`
 
-**해결:**
+**Solution:**
 ```bash
 bash scripts/install.sh --tool opencode --skip-install --skip-build
-# 설정 파일 확인
+# Check the config file
 cat ~/.config/opencode/opencode.json
 ```
 
-### Copilot 자동 등록 안 됨
+### Copilot not auto-registered
 
-**원인:** Copilot MCP는 인터랙티브/세션 기반으로 동작
+**Cause:** Copilot MCP operates in interactive/session-based mode.
 
-**해결:**
+**Solution:**
 ```bash
 bash scripts/install.sh --tool copilot --interactive
 ```
 
-### Real smoke test가 건너뛰어짐
+### Real smoke test is skipped
 
-**원인:** 부팅된 iOS 시뮬레이터가 없음
+**Cause:** No booted iOS simulator is available.
 
-**해결:**
+**Solution:**
 ```bash
-# 시뮬레이터 부팅 후 테스트
+# Boot a simulator first, then run tests
 xcrun simctl boot "iPhone 16"
 npm run test:real
 ```
 
-### Accessibility 권한 에러
+### Accessibility permission errors
 
-`describe_ui`, `tap` 등 UI 자동화 도구가 동작하지 않을 때:
+When UI automation tools like `describe_ui` or `tap` don't work:
 
-1. **시스템 설정** > **개인정보 보호 및 보안** > **손쉬운 사용**
-2. 터미널 앱 (Terminal, iTerm2, VSCode 등)을 활성화
-3. 앱이 없으면 `+`로 수동 추가
-4. 추가 후 터미널 재시작
+1. Open **System Settings** > **Privacy & Security** > **Accessibility**
+2. Enable your terminal app (Terminal, iTerm2, VSCode, etc.)
+3. If the app isn't listed, click `+` to add it manually
+4. Restart the terminal after adding
 
-### 타임아웃 에러
+### Timeout errors
 
-기본 타임아웃은 30초입니다. `describe_ui`가 복잡한 앱에서 느릴 수 있습니다.
+The default timeout is 30 seconds. `describe_ui` can be slow on complex apps.
 
-**팁:**
-- `describe_ui`에서 필터/페이지네이션 옵션 사용
-- 서브트리 모드로 특정 영역만 조회
+**Tips:**
+- Use filter/pagination options with `describe_ui`
+- Use subtree mode to query specific areas only
 
-## 환경 확인
+## Environment Diagnostics
 
 ```bash
-# 의존성 및 환경 상태 진단
+# Check dependencies and environment status
 bash scripts/install.sh --tool all --doctor
 ```
 
-## 문제 보고
+## Reporting Issues
 
-해결되지 않는 문제는 [GitHub Issues](https://github.com/oozoofrog/mcp-baepsae/issues)에 보고해주세요.
+If your problem is not resolved, please report it on [GitHub Issues](https://github.com/oozoofrog/mcp-baepsae/issues).
 
-포함할 정보:
-- macOS 버전
-- Node.js 버전 (`node --version`)
-- Swift 버전 (`swift --version`)
-- 에러 메시지 전문
-- 사용 중인 MCP 클라이언트
+Include the following information:
+- macOS version
+- Node.js version (`node --version`)
+- Swift version (`swift --version`)
+- Full error message
+- MCP client being used

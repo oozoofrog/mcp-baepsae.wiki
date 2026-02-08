@@ -1,96 +1,96 @@
 # Examples
 
-## iOS Simulator 자동화
+## iOS Simulator Automation
 
-### 시뮬레이터 목록 조회
+### List Simulators
 
 ```javascript
 list_simulators({})
 ```
 
-### URL 열기
+### Open a URL
 
 ```javascript
 open_url({ udid: "SIMULATOR_UDID", url: "https://m.naver.com" })
 ```
 
-### 앱 관리
+### App Management
 
 ```javascript
-// 앱 설치
+// Install an app
 install_app({ udid: "...", path: "/path/to/App.app" })
 
-// 앱 실행
+// Launch Safari
 launch_app({ udid: "...", bundleId: "com.apple.mobilesafari" })
 
-// 앱 종료
+// Terminate Safari
 terminate_app({ udid: "...", bundleId: "com.apple.mobilesafari" })
 
-// 앱 제거
+// Uninstall an app
 uninstall_app({ udid: "...", bundleId: "com.example.myapp" })
 ```
 
-### 스크린샷 캡처
+### Screenshot
 
 ```javascript
 screenshot({ udid: "..." })
 ```
 
-### UI 탐색 및 상호작용
+### UI Exploration and Interaction
 
 ```javascript
-// UI 트리 조회
+// Get the accessibility tree
 describe_ui({ udid: "..." })
 
-// UI 요소 검색
-search_ui({ udid: "...", query: "로그인" })
+// Search for UI elements
+search_ui({ udid: "...", query: "Login" })
 
-// 요소 탭
+// Tap an element
 tap({ udid: "...", elementId: "login_button" })
 
-// 텍스트 입력
+// Type text
 type_text({ udid: "...", text: "hello@example.com" })
 ```
 
-### 제스처
+### Gestures
 
 ```javascript
-// 스와이프
+// Swipe
 swipe({ udid: "...", startX: 200, startY: 500, endX: 200, endY: 100 })
 
-// 프리셋 제스처
+// Preset gesture
 gesture({ udid: "...", gesture: "scroll-down" })
 ```
 
 ---
 
-## macOS 앱 자동화
+## macOS App Automation
 
-### 실행 중인 앱 목록
+### List Running Apps
 
 ```javascript
 list_apps({})
 ```
 
-### 앱 스크린샷
+### App Screenshot
 
 ```javascript
 screenshot_app({ bundleId: "com.apple.Safari" })
 ```
 
-### 포커스된 앱 확인
+### Get Focused App
 
 ```javascript
 get_focused_app({})
 ```
 
-### 메뉴 액션 실행
+### Execute Menu Action
 
 ```javascript
 menu_action({ bundleId: "com.apple.Safari", menuPath: "File > New Window" })
 ```
 
-### 스크롤
+### Scroll
 
 ```javascript
 scroll({ bundleId: "com.apple.Safari", deltaY: -3 })
@@ -98,19 +98,19 @@ scroll({ bundleId: "com.apple.Safari", deltaY: -3 })
 
 ---
 
-## 크로스 플랫폼 작업
+## Cross-Platform Operations
 
-### 클립보드 연동
+### Clipboard
 
 ```javascript
-// 읽기
+// Read
 clipboard({ udid: "...", action: "read" })
 
-// 쓰기
+// Write
 clipboard({ bundleId: "com.apple.TextEdit", action: "write", text: "Hello!" })
 ```
 
-### 드래그 앤 드롭
+### Drag and Drop
 
 ```javascript
 drag_drop({
@@ -120,9 +120,9 @@ drag_drop({
 })
 ```
 
-### 키보드 단축키
+### Keyboard Shortcuts
 
 ```javascript
-// Cmd+C (복사)
+// Cmd+C (copy)
 key_combo({ bundleId: "com.apple.TextEdit", modifiers: ["command"], keycode: 8 })
 ```

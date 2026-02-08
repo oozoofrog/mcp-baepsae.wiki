@@ -1,8 +1,8 @@
 # Contributing
 
-mcp-baepsae에 기여해주셔서 감사합니다! 🐦
+Thank you for contributing to mcp-baepsae! 🐦
 
-## 개발 환경 설정
+## Development Setup
 
 ```bash
 git clone https://github.com/oozoofrog/mcp-baepsae.git
@@ -11,63 +11,63 @@ npm install
 npm run build
 ```
 
-## 프로젝트 구조
+## Project Structure
 
-- `src/index.ts` — TypeScript MCP 서버 (도구 정의, 파라미터 검증, 프로세스 관리)
-- `native/Sources/main.swift` — Swift 네이티브 바이너리 (Accessibility API, simctl)
-- `scripts/install.sh` — MCP 클라이언트 설치 스크립트
-- `tests/` — Contract 및 통합 테스트
+- `src/index.ts` — TypeScript MCP server (tool definitions, parameter validation, process management)
+- `native/Sources/main.swift` — Swift native binary (Accessibility API, simctl)
+- `scripts/install.sh` — MCP client installation script
+- `tests/` — Contract and integration tests
 
-## 개발 워크플로우
+## Development Workflow
 
-### 빌드
-
-```bash
-npm run build          # TypeScript + Swift 전체 빌드
-npm run build:ts       # TypeScript만
-npm run build:native   # Swift 네이티브만
-npm run dev            # TypeScript watch 모드
-```
-
-### 테스트
+### Build
 
 ```bash
-npm test               # Contract 테스트
-npm run test:real      # 실제 시뮬레이터 테스트 (부팅 필요)
-npm run verify         # 전체 테스트
+npm run build          # Full build (TypeScript + Swift)
+npm run build:ts       # TypeScript only
+npm run build:native   # Swift native only
+npm run dev            # TypeScript watch mode
 ```
 
-### 새 도구 추가
+### Test
 
-1. **TypeScript 서버** (`src/index.ts`):
-   - `zod` 스키마로 파라미터 정의
-   - MCP 도구 등록
-   - 네이티브 바이너리 서브커맨드 호출 로직 추가
+```bash
+npm test               # Contract tests
+npm run test:real      # Real simulator tests (requires booted sim)
+npm run verify         # Full test suite
+```
 
-2. **Swift 네이티브** (`native/Sources/main.swift`):
-   - 새 서브커맨드 구현
-   - Accessibility API 또는 simctl 연동
+### Adding a New Tool
 
-3. **테스트** 추가:
-   - `tests/mcp.contract.test.mjs`에 contract 테스트
-   - `tests/mcp.real.test.mjs`에 실제 동작 테스트
+1. **TypeScript server** (`src/index.ts`):
+   - Define parameters with a `zod` schema
+   - Register the MCP tool
+   - Add native binary subcommand invocation logic
 
-4. **문서** 업데이트:
+2. **Swift native** (`native/Sources/main.swift`):
+   - Implement the new subcommand
+   - Integrate with Accessibility API or simctl
+
+3. **Add tests**:
+   - Contract test in `tests/mcp.contract.test.mjs`
+   - Real test in `tests/mcp.real.test.mjs`
+
+4. **Update documentation**:
    - `README.md` / `README-KR.md`
    - Wiki Tool Reference
 
-## 코드 스타일
+## Code Style
 
-- TypeScript: 프로젝트 `tsconfig.json` 설정 준수
-- Swift: Swift 6 concurrency 모델 사용
-- 파라미터 검증은 반드시 `zod`를 사용
+- TypeScript: Follow the project `tsconfig.json` settings
+- Swift: Use Swift 6 concurrency model
+- Parameter validation must use `zod`
 
-## Pull Request
+## Pull Requests
 
-1. Fork 후 feature 브랜치 생성
-2. `npm run verify`로 모든 테스트 통과 확인
-3. PR 설명에 변경 사항과 테스트 결과 기재
+1. Fork and create a feature branch
+2. Ensure all tests pass with `npm run verify`
+3. Include a description of changes and test results in your PR
 
-## 라이선스
+## License
 
-MIT License — 기여한 코드도 동일 라이선스가 적용됩니다.
+MIT License — contributions are subject to the same license.

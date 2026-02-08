@@ -1,12 +1,12 @@
 # MCP Client Setup
 
-## 자동 설치 (권장)
+## Automatic Installation (Recommended)
 
 ```bash
 bash scripts/install.sh --tool all
 ```
 
-### 개별 클라이언트 지정
+### Targeting Individual Clients
 
 ```bash
 bash scripts/install.sh --tool claude-code
@@ -14,39 +14,39 @@ bash scripts/install.sh --tool codex-cli
 bash scripts/install.sh --tool gemini
 ```
 
-### 자동화 플래그
+### Automation Flags
 
-| 플래그 | 설명 |
+| Flag | Description |
 |---|---|
-| `--dry-run` | 명령어 미리보기 (실행하지 않음) |
-| `--doctor` | 환경 및 의존성 검증 |
-| `--uninstall` | 모든 클라이언트에서 등록 해제 |
+| `--dry-run` | Preview commands without executing |
+| `--doctor` | Validate environment and dependencies |
+| `--uninstall` | Remove registration from all clients |
 
-### 런타임 옵션
+### Runtime Options
 
-| 플래그 | 실행 명령 | 용도 |
+| Flag | Command | Use Case |
 |---|---|---|
-| `--runtime node` (기본값) | `node dist/index.js` | 로컬 소스 빌드 |
-| `--runtime npx` | `npx -y mcp-baepsae@latest` | npm 레지스트리, 전역 설치 불필요 |
-| `--runtime bunx` | `bunx mcp-baepsae@latest` | Bun 사용자 |
-| `--runtime global` | `mcp-baepsae` | `npm install -g` 후 사용 |
+| `--runtime node` (default) | `node dist/index.js` | Local source build |
+| `--runtime npx` | `npx -y mcp-baepsae@latest` | npm registry, no global install |
+| `--runtime bunx` | `bunx mcp-baepsae@latest` | Bun users |
+| `--runtime global` | `mcp-baepsae` | After `npm install -g` |
 
-## 클라이언트별 지원 매트릭스
+## Client Support Matrix
 
-| 클라이언트 | 설치 경로 | 스크립트 타겟 | 비고 |
+| Client | Install Path | Script Target | Notes |
 |---|---|---|---|
-| Claude Code | `claude mcp add` | `--tool claude-code` | `--claude-scope`로 multi-scope 지원 |
-| Claude Desktop | `claude mcp add --scope user` | `--tool claude-desktop` | User-level 등록 |
-| Codex CLI | `codex mcp add` | `--tool codex-cli` | Codex Desktop 설정에도 적용 |
-| Codex Desktop | Codex CLI MCP 설정 | `--tool codex-desktop` | CLI와 동일한 MCP 레지스트리 사용 |
-| OpenCode | `~/.config/opencode/opencode.json` | `--tool opencode` | 인스톨러가 자동 업데이트 |
-| Gemini | `gemini mcp add` | `--tool gemini` | User scope 설정 |
-| Google Antigravity | Gemini 호환 MCP 경로 | `--tool antigravity` | Gemini MCP 명령 사용 |
-| GitHub Copilot | `copilot` 또는 `gh copilot` | `--tool copilot` | 인터랙티브/세션 기반 |
+| Claude Code | `claude mcp add` | `--tool claude-code` | Multi-scope via `--claude-scope` |
+| Claude Desktop | `claude mcp add --scope user` | `--tool claude-desktop` | User-level registration |
+| Codex CLI | `codex mcp add` | `--tool codex-cli` | Also works for Codex Desktop |
+| Codex Desktop | Codex CLI MCP config | `--tool codex-desktop` | Shares MCP registry with CLI |
+| OpenCode | `~/.config/opencode/opencode.json` | `--tool opencode` | Auto-updated by installer |
+| Gemini | `gemini mcp add` | `--tool gemini` | User scope setup |
+| Google Antigravity | Gemini-compatible MCP flow | `--tool antigravity` | Uses Gemini MCP command path |
+| GitHub Copilot | `copilot` or `gh copilot` | `--tool copilot` | Interactive/session-based |
 
-## 수동 설치
+## Manual Installation
 
-### npx 사용 (npm 사용자 권장)
+### Using npx (recommended for npm users)
 
 ```bash
 # Claude Code
@@ -59,7 +59,7 @@ codex mcp add baepsae -- npx -y mcp-baepsae@latest
 gemini mcp add --scope user --transport stdio baepsae npx -y mcp-baepsae@latest
 ```
 
-### 로컬 빌드 사용
+### Using local build
 
 ```bash
 # Claude Code (project scope)
@@ -78,17 +78,15 @@ gemini mcp add --scope user --transport stdio \
   baepsae node /ABS/PATH/dist/index.js
 ```
 
-> `/ABS/PATH`를 실제 프로젝트 경로로 대체하세요.
+> Replace `/ABS/PATH` with your actual project path.
 
-## LLM 에이전트를 위한 빠른 설정
-
-LLM 에이전트가 이 MCP 서버를 자동 설정할 때:
+## Quick Setup for LLM Agents
 
 ```bash
-# 모든 클라이언트에 등록 (원커맨드)
+# Register for all clients (one command)
 bash scripts/install.sh --tool all
 
-# npx로 직접 등록 (npm 설치 시)
+# Or register directly via npx
 claude mcp add baepsae -- npx -y mcp-baepsae@latest
 codex mcp add baepsae -- npx -y mcp-baepsae@latest
 ```
